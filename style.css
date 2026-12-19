@@ -72,7 +72,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .cc::before{content:"";position:absolute;inset:0;background:var(--g);transition:transform 1.2s}.cc:hover::before{transform:scale(1.07)}
 .cc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000b)}
 .cc *{position:relative;z-index:1}.cc h3{font-size:1.7rem}.cc small{opacity:.85}
-.rw{max-width:1180px;margin:0 auto}
+.cw{max-width:1180px;margin:0 auto}
 /* itineraries */
 .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 @media(max-width:900px){.pk{grid-template-columns:1fr}}
@@ -232,3 +232,12 @@ select.lang:hover,select.lang:focus-visible{border-color:var(--gold);background-
 .am .ck{display:flex;gap:8px;align-items:center}.am input[type=range]{width:100%}
 
 #ad.cl .up{display:none}
+
+/* booking */
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.r2 label{display:block;margin-bottom:6px}
+.cf .xl{margin-top:4px}.xt{display:flex;flex-wrap:wrap;gap:8px 18px}.xt label{display:flex;gap:8px;align-items:center}.cf .xt input{width:auto;padding:0;border:0}
+.trk{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}.trk h3{font-size:1.6rem;margin-bottom:10px}.trk form{display:flex;gap:8px}.trk input{flex:1;min-width:0;padding:13px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;text-transform:uppercase}
+.bres{border:1px solid var(--gold);background:var(--bg2);padding:16px;margin-top:6px}.bres code{display:block;font:600 1.5rem Figtree,monospace;letter-spacing:.08em;margin:8px 0}.bres p{margin:6px 0}
+.bs{display:grid;gap:8px;flex:0 0 auto!important}.bs select{padding:8px;font:inherit}
+html,body{overflow-x:clip}
+.two>*,.r2>*{min-width:0}.cf input,.cf select,.cf textarea{min-width:0;max-width:100%}.trk form{max-width:100%}
