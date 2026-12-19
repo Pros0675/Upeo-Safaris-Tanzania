@@ -7,7 +7,7 @@ const tx=e=>e.dataset.en||e.textContent,sx=e=>e.getAttribute('data-sw')||'';
 const msg=t=>{const m=$('#ams');m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>m.textContent='',3000)};
 const CL=window.CLOUD||null;
 const ld=()=>{try{D=JSON.parse(localStorage.getItem(CL?'tt-c':'tt-d'))||{}}catch(x){D={}}};
-const sv=()=>{try{const o=Object.assign({},D);if(CL)delete o.inq;const j=JSON.stringify(o);if(CL&&j.length>900000){msg('Data kubwa mno: tumia viungo (links) za picha na video');return 0}localStorage.setItem(CL?'tt-c':'tt-d',j);if(CL)CL.save(o).then(()=>msg('Imehifadhiwa kwenye cloud ✓')).catch(e=>msg('Imeshindwa kuhifadhi cloud: '+(e.code||'kosa')));return 1}catch(x){msg('Hifadhi imejaa: tumia viungo (links) badala ya picha za simu');return 0}};
+const sv=()=>{try{const o=Object.assign({},D);if(CL){delete o.inq;delete o.bk}const j=JSON.stringify(o);if(CL&&j.length>900000){msg('Data kubwa mno: tumia viungo (links) za picha na video');return 0}localStorage.setItem(CL?'tt-c':'tt-d',j);if(CL)CL.save(o).then(()=>msg('Imehifadhiwa kwenye cloud ✓')).catch(e=>msg('Imeshindwa kuhifadhi cloud: '+(e.code||'kosa')));return 1}catch(x){msg('Hifadhi imejaa: tumia viungo (links) badala ya picha za simu');return 0}};
 const LG=()=>L(document.documentElement.lang);
 const money=n=>(+n||0).toLocaleString('en-US');
 /* Auth adapter: DEMO only. Real version = Firebase Authentication + Firestore Rules */
@@ -20,8 +20,8 @@ const Auth=CL?{ok:()=>isAd(CU),login:()=>0,logout:()=>{CU=null;CL.logout()}}:Aut
 const seedPk=()=>$$('.pk .it').map(a=>{const m=a.querySelector('.meta');return{n:a.querySelector('h3').textContent,m:tx(m),ms:sx(m),p:+a.dataset.p,i:a.querySelector('.pimg').getAttribute('src'),v:'',d:[...a.querySelectorAll('li')].map(l=>[tx(l),sx(l)])}});
 const seedCp=()=>$$('.rail .cc').map(a=>{const s=tx(a.querySelector('small')).match(/^(.+) · From \$([\d,]+)/)||[];return{n:a.querySelector('h3').textContent,l:s[1]||'',p:+(s[2]||'0').replace(/,/g,''),i:a.querySelector('img.bg').getAttribute('src')}});
 const rPk=()=>{if(!D.pk)return;$('.pk').innerHTML=D.pk.map(x=>`<article class="it" data-p="${+x.p||0}">${x.i?`<img class="pimg" src="${E(fx(x.i))}" alt="${E(x.n)}">`:''}<h3>${E(x.n)}</h3><div class="meta"${x.ms?` data-sw="${E(x.ms)}"`:''}>${E(x.m)}</div>${x.v?`<a class="meta" href="${E(x.v)}" target="_blank" rel="noopener">▶ Video</a>`:''}<div class="price" data-sw="Kuanzia $${money(x.p)}">From $${money(x.p)}</div><details><summary data-sw="Ratiba ya siku kwa siku">Day by day</summary><ul>${x.d.map(d=>`<li${d[1]?` data-sw="${E(d[1])}"`:''}>${E(d[0])}</li>`).join('')}</ul></details><a class="btn inv" href="#contact" data-pk="${E(x.n)}" data-sw="Omba bei">Request quote</a></article>`).join('');
- document.getElementById('cp').innerHTML=D.pk.map(x=>`<option>${E(x.n)}</option>`).join('')+'<option>Custom trip</option>';
- $$('.pk [data-pk]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('cp').value=b.dataset.pk}));LG()};
+ ['cp','bkp'].forEach(id=>{const s=document.getElementById(id);if(s)s.innerHTML=D.pk.map(x=>`<option>${E(x.n)}</option>`).join('')+'<option>Custom trip</option>'});
+ $$('.pk [data-pk]').forEach(b=>b.addEventListener('click',()=>{['cp','bkp'].forEach(id=>{const s=document.getElementById(id);if(s)s.value=b.dataset.pk})}));LG()};
 const rCp=()=>{if(!D.cp)return;$('.rail').innerHTML=D.cp.map(c=>`<a class="cc" href="#contact" style="--g:linear-gradient(#d99a4a,#4a2a14)">${c.i?`<img class="bg" src="${E(fx(c.i))}" alt="${E(c.n)}">`:''}<h3>${E(c.n)}</h3><small data-sw="${E(c.l)} · Kuanzia $${money(c.p)} kwa usiku">${E(c.l)} · From $${money(c.p)} / night</small></a>`).join('');LG()};
 const rH=()=>$$('.slide .ph').forEach((im,k)=>{const u=(D.hero||[])[k];im.src=u?fx(u):im.dataset.o;const f=(D.hf||[])[k];im.style.objectPosition=(f==null?im.dataset.p:f)+'% 50%'});
 const aw=()=>{if(!D.wa&&!(D.cfg&&D.cfg.n))return;const w=$('.walink');if(D.wa){NUM=D.wa;w.textContent='WhatsApp +'+NUM}const h=wa('Hello '+((D.cfg&&D.cfg.n)||'Upeo Safaris')+", I'd like to plan a trip.");$('#wa').href=h;w.href=h};
@@ -40,7 +40,9 @@ V.cp=()=>{if(!D.cp)D.cp=seedCp();let h='<div class="hd"><h2>Makambi</h2><button 
  if(ed!==null){const o=ed>=0?D.cp[ed]:{n:'',l:'',p:'',i:''};h+=`<div class="af"><b>${ed>=0?'Hariri kambi':'Kambi mpya'}</b>${F('Jina','f_n',o.n)}${F('Eneo (mf. Serengeti)','f_l',o.l)}${F('Bei kwa usiku (USD)','f_p',o.p,'number')}${IF('Picha','f_i',o.i)}${btns}</div>`}
  return h+D.cp.map((x,i)=>row(x.i,x.n,x.l+' · $'+money(x.p)+'/usiku',i)).join('')};
 
-V.iq=()=>`<h2>Maombi ya wageni</h2><p class="n">Kila mgeni akibonyeza "Send on WhatsApp", ombi linahifadhiwa hapa pia.</p>`+((D.inq||[]).map((q,i)=>`<div class="ai"><div><b>${E(q.d)}</b><br>${E(q.t)}</div><button class="btn dg" data-a="di" data-i="${i}">Futa</button></div>`).join('')||'<p>Hakuna maombi bado.</p>');
+const BS=[['received','Imepokelewa'],['confirmed','Imethibitishwa'],['paid','Imelipwa'],['completed','Imekamilika'],['cancelled','Imeghairiwa']];
+V.bk=()=>`<h2>Bookings</h2><p class="n">Booking zote kutoka fomu ya "Book your safari". Badilisha hali hapa; mteja anaiona kwa namba ya kumbukumbu.</p>`+((D.bk||[]).map((b,i)=>`<div class="ai"><div><b>${E(b.ref)}</b> · ${E(b.d)}<br><b>${E(b.pk)}</b> · ${E(b.dt)} · wageni ${E(b.g)}<br>${E(b.n)} · <a href="tel:${E(b.ph)}">${E(b.ph)}</a>${b.em?' · '+E(b.em):''}<br>${b.ac?'Malazi: '+E(b.ac)+'<br>':''}${b.ex?'Ziada: '+E(b.ex)+'<br>':''}${b.m?E(b.m):''}</div><div class="bs"><select data-bs="${i}">${BS.map(s=>`<option value="${s[0]}"${s[0]==b.s?' selected':''}>${s[1]}</option>`).join('')}</select><button class="btn dg" data-a="db" data-i="${i}">Futa</button></div></div>`).join('')||'<p>Hakuna booking bado.</p>');
+V.iq=`<h2>Maombi ya wageni</h2><p class="n">Kila mgeni akibonyeza "Send on WhatsApp", ombi linahifadhiwa hapa pia.</p>`+((D.inq||[]).map((q,i)=>`<div class="ai"><div><b>${E(q.d)}</b><br>${E(q.t)}</div><button class="btn dg" data-a="di" data-i="${i}">Futa</button></div>`).join('')||'<p>Hakuna maombi bado.</p>');
 
 
 /* login animation: simba na tembo */
@@ -110,8 +112,8 @@ const ac=()=>{const c=D.cfg;if(!c)return;const f=$('footer .wrap');
  if(c.n){$('.logo').textContent=c.n.replace(/\s*Tanzania$/i,'');document.title=c.n+' – '+document.title.split(' – ').slice(1).join(' – ');if(f&&f.firstChild)f.firstChild.textContent='© 2026 '+c.n}
  const m=MAIL();if(m&&c.e){m.href='mailto:'+c.e;m.textContent=c.e}
  if(f){let so=$('#soc');if(!so){so=document.createElement('div');so.id='soc';f.appendChild(so)}so.innerHTML=[['ig','Instagram'],['fb','Facebook'],['tt','TikTok'],['yt','YouTube']].filter(x=>c[x[0]]).map(x=>`<a href="${E(c[x[0]])}" target="_blank" rel="noopener">${x[1]}</a>`).join('')}};
-const T=[['pk','Safari'],['cp','Makambi'],['rg','Maeneo'],['vd','Video'],['hr','Hero'],['rv','Maoni'],['tx','Maandishi'],['an','Animation'],['iq','Maombi'],['st','Mipangilio']];
-const draw=()=>{$('#tb').innerHTML=T.map(t=>`<button class="tb${t[0]==tab?' on':''}" data-t="${t[0]}">${t[1]}${t[0]=='iq'&&(D.inq||[]).length?' ('+D.inq.length+')':''}</button>`).join('');$('#ac').innerHTML=V[tab]();if(tab=='an')playL()};
+const T=[['pk','Safari'],['cp','Makambi'],['rg','Maeneo'],['vd','Video'],['hr','Hero'],['rv','Maoni'],['tx','Maandishi'],['an','Animation'],['bk','Bookings'],['iq','Maombi'],['st','Mipangilio']];
+const draw=()=>{$('#tb').innerHTML=T.map(t=>`<button class="tb${t[0]==tab?' on':''}" data-t="${t[0]}">${t[1]}${t[0]=='bk'&&(D.bk||[]).some(x=>x.s=='received')?' ('+D.bk.filter(x=>x.s=='received').length+')':''}${t[0]=='iq'&&(D.inq||[]).length?' ('+D.inq.length+')':''}</button>`).join('');$('#ac').innerHTML=V[tab]();if(tab=='an')playL()};
 const arm=b=>{if(b.dataset.k)return 1;b.dataset.k=1;const o=b.textContent;b.textContent='Thibitisha?';setTimeout(()=>{b.dataset.k='';b.textContent=o},3000)};
 const save=()=>{
  if(tab=='pk'){const o=ed>=0?D.pk[ed]:{d:[]},n=v('f_n'),m=v('f_m');if(!n)return msg('Weka jina la safari');
@@ -130,7 +132,8 @@ const save=()=>{
 };
 const rz=(f,cb)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(f)};
 const loadIq=()=>CL.listInq().then(a=>{D.inq=a;draw()}).catch(()=>msg('Imeshindwa kupakia maombi'));
-const showA=()=>{$('#lg').classList.remove('on');$('#ad').classList.add('on');draw();if(CL)loadIq()};
+const loadBk=()=>CL.listBk().then(a=>{D.bk=a;draw()}).catch(()=>msg('Imeshindwa kupakia bookings'));
+const showA=()=>{$('#lg').classList.remove('on');$('#ad').classList.add('on');draw();if(CL){loadIq();loadBk()}};
 const openA=()=>{document.body.style.overflow='hidden';if(Auth.ok())showA();else{setM('a');$('#lg').classList.add('on');playL();$('#le').focus()}};
 const closeA=()=>{$('#lg').classList.remove('on');$('#ad').classList.remove('on');document.body.style.overflow='';if(location.hash=='#admin')location.hash='top'};
 let LM='u',RG=0;
@@ -233,10 +236,11 @@ $('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#le').value.trim().to
  try{sessionStorage.setItem('tt-usr',JSON.stringify({e:em,n:us[em].n}))}catch(x){}
  $('#lp').value='';closeA();paintU()};
 $('#lx').onclick=closeA;$('#ax').onclick=closeA;$('#ao').onclick=()=>{Auth.logout();closeA();paintU()};
-$('#tb').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;ed=null;PD={};draw();if(CL&&tab=='iq')loadIq()}});
+$('#tb').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;ed=null;PD={};draw();if(CL&&tab=='iq')loadIq();if(CL&&tab=='bk')loadBk()}});
 $('#ac').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
  if(a=='new'){ed=-1;PD={}}else if(a=='e'){ed=i;PD={}}else if(a=='x')ed=null;
  else if(a=='d'){if(!arm(b))return;D[tab].splice(i,1);sv();tab=='pk'?rPk():tab=='vd'?rV():tab=='rg'?rRg():tab=='rv'?rRv():rCp();ed=null}
+ else if(a=='db'){if(!arm(b))return;const r=D.bk[i].ref;CL.delBk(r).catch(()=>msg('Imeshindwa kufuta'));D.bk.splice(i,1)}
  else if(a=='di'){if(!arm(b))return;if(CL)CL.delInq(D.inq[i].id).catch(()=>msg('Imeshindwa kufuta'));D.inq.splice(i,1);if(!CL)sv()}
  else if(a=='rs'){if(!arm(b))return;try{localStorage.removeItem('tt-d')}catch(x){}location.reload();return}
  else if(a=='trs'){if(!arm(b))return;ELS().filter(e=>grp(e)==TG).forEach(e=>{if(D.tx)delete D.tx[key(e)]});sv();applyTx()}
@@ -248,6 +252,7 @@ $('#ac').addEventListener('change',e=>{if(e.target.id=='tg'){TG=e.target.value;d
 $('#ac').addEventListener('input',e=>{if(e.target.dataset.im){delete PD[e.target.id];$('#pv_'+e.target.id).src=fx(e.target.value)}});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&($('#ad').classList.contains('on')||$('#lg').classList.contains('on')))closeA()});
 addEventListener('hashchange',()=>{if(location.hash=='#admin')openA()});
+$('#ac').addEventListener('change',e=>{const s=e.target.dataset.bs;if(s==null||!CL)return;const b=D.bk[+s],v=e.target.value;CL.setBk(b.ref,v).then(()=>{b.s=v;msg('Hali imebadilishwa ✓');draw()}).catch(()=>msg('Imeshindwa kubadilisha hali'))});
 /* init */
 $$('.slide .ph').forEach(im=>{im.dataset.o=im.getAttribute('src');im.dataset.p=parseFloat(im.style.objectPosition)||50});
 ELS().forEach(e=>{key(e);e.dataset.os=sx(e)});
