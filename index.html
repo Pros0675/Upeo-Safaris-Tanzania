@@ -15,7 +15,7 @@
 <div class="hr"><select class="lang" id="lsel" aria-label="Language"><option value="en">English</option><option value="sw">Kiswahili</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="zh">中文</option><option value="es">Español</option><option value="pt">Português</option></select><a class="btn" href="#contact" data-sw="Anza hapa">Start here</a><button class="mb" id="ub" aria-label="Login" title="Ingia">👤</button><button class="mb" id="tc" aria-label="Theme" title="Theme">◐</button><button class="mb" id="mb" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button></div>
 </div></header>
 <nav class="menu" id="menu" aria-label="Menu"><button id="mx" aria-label="Close">×</button>
-<a href="#regions" data-sw="Maeneo">Destinations</a><a href="#videos" id="mvl" style="display:none"></a><a href="#camps" data-sw="Makambi">Camps &amp; lodges</a><a href="#packages" data-sw="Safari">Itineraries</a><a href="#reviews" data-sw="Maoni">Reviews</a><a href="#contact" data-sw="Wasiliana">Contact</a><div class="pl" data-sw="Tema">Theme</div><div class="pref" id="th"></div></nav>
+<a href="#regions" data-sw="Maeneo">Destinations</a><a href="#videos" id="mvl" style="display:none"></a><a href="#camps" data-sw="Makambi">Camps &amp; lodges</a><a href="#packages" data-sw="Safari">Itineraries</a><a href="#book" data-sw="Weka safari">Book</a><a href="#reviews" data-sw="Maoni">Reviews</a><a href="#contact" data-sw="Wasiliana">Contact</a><div class="pl" data-sw="Tema">Theme</div><div class="pref" id="th"></div></nav>
 
 <div class="hero" id="top" aria-roledescription="carousel">
 <div class="slide on"><img class="ph" src="hero-1.webp" alt="Lion resting under a baobab tree at sunset with a wildebeest herd crossing the Serengeti plains" style="object-position:72% 50%" decoding="async">
@@ -86,6 +86,18 @@
 <blockquote><div class="st">★★★★★</div><p data-sw="Mfano wa maoni: Kilimanjaro ilipangwa vizuri na salama.">Sample review: our Kilimanjaro climb was well organised and safe.</p><small>Guest, Country</small></blockquote>
 <blockquote><div class="st">★★★★☆</div><p data-sw="Mfano wa maoni: Zanzibar ilikuwa mapumziko mazuri.">Sample review: Zanzibar was the perfect rest after safari.</p><small>Guest, Country</small></blockquote></div></div></section>
 
+<section id="book"><div class="wrap two"><div class="rv"><h2 data-sw="Weka safari yako">Book your safari</h2><p data-sw="Chagua safari, tarehe na idadi ya wageni. Tunathibitisha upatikanaji na kukutumia maelezo ya malipo kwa WhatsApp au barua pepe. Hakuna malipo yanayofanyika mtandaoni.">Choose a package, dates and group size. We confirm availability and send payment details on WhatsApp or email. Nothing is charged online.</p>
+<div class="trk"><h3 data-sw="Fuatilia booking yako">Track your booking</h3><form id="tkf"><input id="tkr" placeholder="UPEO-XXXXXXXX" autocomplete="off" autocapitalize="characters" maxlength="13" aria-label="Booking reference"><button class="btn" type="submit" data-sw="Angalia hali">Check status</button></form><p id="tkm" role="status"></p></div></div>
+<form class="cf" id="bkf"><label for="bkp" data-sw="Safari">Safari package</label><select id="bkp"><option>Serengeti Classic</option><option>Kilimanjaro Lemosho</option><option>Safari &amp; Zanzibar</option><option>Custom trip</option></select>
+<div class="r2"><div><label for="bkd" data-sw="Tarehe ya kuanza">Travel date</label><input id="bkd" type="date" required></div><div><label for="bkg" data-sw="Wageni">Guests</label><input id="bkg" type="number" min="1" max="50" value="2" required></div></div>
+<label for="bka" data-sw="Malazi">Accommodation</label><select id="bka"><option value="No preference" data-sw="Sina upendeleo">No preference</option><option value="Budget" data-sw="Bei nafuu">Budget</option><option value="Mid-range" data-sw="Wastani">Mid-range</option><option value="Luxury" data-sw="Hadhi ya juu">Luxury</option></select>
+<div class="xl" data-sw="Huduma za ziada">Additional services</div><div class="xt"><label><input type="checkbox" name="ex" value="Airport transfers"><span data-sw="Usafiri wa uwanja wa ndege">Airport transfers</span></label><label><input type="checkbox" name="ex" value="Car rental"><span data-sw="Kukodi gari">Car rental</span></label><label><input type="checkbox" name="ex" value="Domestic flights"><span data-sw="Ndege za ndani">Domestic flights</span></label></div>
+<label for="bkn" data-sw="Jina lako">Your name</label><input id="bkn" required maxlength="99" autocomplete="name">
+<label for="bkt" data-sw="Simu (WhatsApp)">Phone (WhatsApp)</label><input id="bkt" type="tel" required minlength="5" maxlength="29" autocomplete="tel">
+<label for="bke" data-sw="Barua pepe (si lazima)">Email (optional)</label><input id="bke" type="email" maxlength="119" autocomplete="email">
+<label for="bkm" data-sw="Ujumbe">Message</label><textarea id="bkm" rows="3" maxlength="500"></textarea>
+<button class="btn fill" type="submit" id="bks" data-sw="Tuma ombi la booking">Send booking request</button><div id="bkr" class="bres" role="status" hidden></div></form></div></section>
+
 <section class="dk" id="contact"><div class="wrap two"><div class="rv"><h2 data-sw="Anza kupanga safari yako">Start planning your trip</h2><p style="color:#cfc5b2" data-sw="Tuambie unachopanga. Tunajibu kwa WhatsApp au barua pepe.">Tell us your plans. We reply on WhatsApp or email.</p><p><a href="mailto:upeosafaris@gmail.com">upeosafaris@gmail.com</a><br><a class="walink" href="#">WhatsApp +255 727 579 676</a></p></div>
 <form class="cf" id="cf"><label for="cn" data-sw="Jina lako">Your name</label><input id="cn" required><label for="cp" data-sw="Unapendelea">Interested in</label><select id="cp"><option>Serengeti Classic</option><option>Kilimanjaro Lemosho</option><option>Safari &amp; Zanzibar</option><option>Custom trip</option></select><label for="cm" data-sw="Ujumbe">Message</label><textarea id="cm" rows="3"></textarea><button class="btn fill" type="submit" data-sw="Tuma kwa WhatsApp">Send on WhatsApp</button></form></div></section>
 <footer><div class="wrap">© 2026 Upeo Safaris Tanzania</div></footer>
@@ -100,5 +112,6 @@
 <script src="cloud.js"></script>
 <script src="site.js"></script>
 <script src="app.js"></script>
+<script src="book.js"></script>
 </body>
 </html>
