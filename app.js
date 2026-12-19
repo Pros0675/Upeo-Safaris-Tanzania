@@ -9,6 +9,7 @@ const CL=window.CLOUD||null;
 const ld=()=>{try{D=JSON.parse(localStorage.getItem(CL?'tt-c':'tt-d'))||{}}catch(x){D={}}};
 const sv=()=>{try{const o=Object.assign({},D);if(CL){delete o.inq;delete o.bk}const j=JSON.stringify(o);if(CL&&j.length>900000){msg('Data kubwa mno: tumia viungo (links) za picha na video');return 0}localStorage.setItem(CL?'tt-c':'tt-d',j);if(CL)CL.save(o).then(()=>msg('Imehifadhiwa kwenye cloud ✓')).catch(e=>msg('Imeshindwa kuhifadhi cloud: '+(e.code||'kosa')));return 1}catch(x){msg('Hifadhi imejaa: tumia viungo (links) badala ya picha za simu');return 0}};
 const LG=()=>L(document.documentElement.lang);
+const fd=d=>d&&d.toDate?d.toDate().toLocaleString():d&&d.seconds?new Date(d.seconds*1000).toLocaleString():String(d||'');
 const money=n=>(+n||0).toLocaleString('en-US');
 /* Auth adapter: DEMO only. Real version = Firebase Authentication + Firestore Rules */
 const AuthD={ok:()=>{try{return sessionStorage.getItem('tt-adm')=='1'}catch(x){return 0}},
@@ -42,8 +43,8 @@ V.cp=()=>{if(!D.cp)D.cp=seedCp();let h='<div class="hd"><h2>Makambi</h2><button 
  return h+D.cp.map((x,i)=>row(x.i,x.n,x.l+' · $'+money(x.p)+'/usiku',i)).join('')};
 
 const BS=[['received','Imepokelewa'],['confirmed','Imethibitishwa'],['paid','Imelipwa'],['completed','Imekamilika'],['cancelled','Imeghairiwa']];
-V.bk=()=>`<h2>Bookings</h2><p class="n">Booking zote kutoka fomu ya "Book your safari". Badilisha hali hapa; mteja anaiona kwa namba ya kumbukumbu.</p>`+((D.bk||[]).map((b,i)=>`<div class="ai"><div><b>${E(b.ref)}</b> · ${E(b.d)}<br><b>${E(b.pk)}</b> · ${E(b.dt)} · wageni ${E(b.g)}<br>${E(b.n)} · <a href="tel:${E(b.ph)}">${E(b.ph)}</a>${b.em?' · '+E(b.em):''}<br>${b.ac?'Malazi: '+E(b.ac)+'<br>':''}${b.ex?'Ziada: '+E(b.ex)+'<br>':''}${b.m?E(b.m):''}</div><div class="bs"><select data-bs="${i}">${BS.map(s=>`<option value="${s[0]}"${s[0]==b.s?' selected':''}>${s[1]}</option>`).join('')}</select><button class="btn dg" data-a="db" data-i="${i}">Futa</button></div></div>`).join('')||'<p>Hakuna booking bado.</p>');
-V.iq=`<h2>Maombi ya wageni</h2><p class="n">Kila mgeni akibonyeza "Send on WhatsApp", ombi linahifadhiwa hapa pia.</p>`+((D.inq||[]).map((q,i)=>`<div class="ai"><div><b>${E(q.d)}</b><br>${E(q.t)}</div><button class="btn dg" data-a="di" data-i="${i}">Futa</button></div>`).join('')||'<p>Hakuna maombi bado.</p>');
+V.bk=()=>`<h2>Bookings</h2><p class="n">Booking zote kutoka fomu ya "Book your safari". Badilisha hali hapa; mteja anaiona kwa namba ya kumbukumbu.</p>`+((D.bk||[]).map((b,i)=>`<div class="ai"><div><b>${E(b.ref)}</b> · ${E(fd(b.d))}<br><b>${E(b.pk)}</b> · ${E(b.dt)} · wageni ${E(b.g)}<br>${E(b.n)} · <a href="tel:${E(b.ph)}">${E(b.ph)}</a>${b.em?' · '+E(b.em):''}<br>${b.ac?'Malazi: '+E(b.ac)+'<br>':''}${b.ex?'Ziada: '+E(b.ex)+'<br>':''}${b.m?E(b.m):''}</div><div class="bs"><select data-bs="${i}">${BS.map(s=>`<option value="${s[0]}"${s[0]==b.s?' selected':''}>${s[1]}</option>`).join('')}</select><button class="btn dg" data-a="db" data-i="${i}">Futa</button></div></div>`).join('')||'<p>Hakuna booking bado.</p>');
+V.iq=()=>`<h2>Maombi ya wageni</h2><p class="n">Kila mgeni akibonyeza "Send on WhatsApp", ombi linahifadhiwa hapa pia.</p>`+((D.inq||[]).map((q,i)=>`<div class="ai"><div><b>${E(fd(q.d))}</b><br>${E(q.t)}</div><button class="btn dg" data-a="di" data-i="${i}">Futa</button></div>`).join('')||'<p>Hakuna maombi bado.</p>');
 
 
 /* login animation: simba na tembo */
@@ -261,6 +262,6 @@ $$('.slide .ph').forEach(im=>{im.dataset.o=im.getAttribute('src');im.dataset.p=p
 ELS().forEach(e=>{key(e);e.dataset.os=sx(e)});
 ld();const all=()=>{applyTx();rPk();rCp();rRg();rRv();rH();aw();ac();rV()};all();if(CL){$('#lr').style.display='none';$('#ad').classList.add('cl')}
 paintL();paintU();paintLT();
-if(CL){CL.onAuth(u=>{CU=u;paintU();if(isAd(u)&&$('#lg').classList.contains('on'))showA()});CL.load().then(d=>{D=d||{};try{localStorage.setItem('tt-c',JSON.stringify(D))}catch(x){}all();if(Auth.ok()&&$('#ad').classList.contains('on'))draw()}).catch(()=>{})}
+if(CL){CL.onAuth(u=>{CU=u;paintU();if(isAd(u)&&$('#lg').classList.contains('on'))showA()});CL.load().then(d=>{const k={inq:D.inq,bk:D.bk};D=d||{};if(k.inq)D.inq=k.inq;if(k.bk)D.bk=k.bk;try{localStorage.setItem('tt-c',JSON.stringify(D))}catch(x){}all();if(Auth.ok()&&$('#ad').classList.contains('on'))draw()}).catch(()=>{})}
 if(location.hash=='#admin')openA();
 })();
