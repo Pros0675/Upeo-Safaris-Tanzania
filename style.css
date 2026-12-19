@@ -241,3 +241,18 @@ select.lang:hover,select.lang:focus-visible{border-color:var(--gold);background-
 .bs{display:grid;gap:8px;flex:0 0 auto!important}.bs select{padding:8px;font:inherit}
 html,body{overflow-x:clip}
 .two>*,.r2>*{min-width:0}.cf input,.cf select,.cf textarea{min-width:0;max-width:100%}.trk form{max-width:100%}
+/* guide */
+.gl{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--night);color:#f1e9da;border:1px solid var(--gold);border-radius:999px;padding:12px 18px;font:600 .9rem Figtree,sans-serif;cursor:pointer;box-shadow:0 6px 20px #0005}
+.gl[hidden],.gx[hidden]{display:none}
+.gx{position:fixed;z-index:70;left:0;right:0;bottom:0;height:min(82vh,640px);height:min(82dvh,640px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 -8px 30px #0006;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(min-width:620px){.gx{left:20px;right:auto;bottom:20px;width:390px;height:min(580px,82vh)}}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;background:var(--night);color:#f1e9da}.gh b{display:block;font:600 1.3rem 'Cormorant Garamond',serif}.gh small{opacity:.8}
+.gxb{background:none;border:0;color:inherit;font-size:1.8rem;line-height:1;cursor:pointer;padding:4px 8px}
+.gm{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.gb,.gu{max-width:88%;padding:10px 13px;line-height:1.5;white-space:pre-line;word-wrap:break-word;font-size:.95rem}
+.gb{background:var(--bg2);border:1px solid var(--line);align-self:flex-start}.gu{background:var(--gold);color:var(--on,#14110d);align-self:flex-end}
+.gcs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.gc{border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 .88rem Figtree,sans-serif;cursor:pointer;text-decoration:none;text-align:left}.gc:hover,.gc:focus-visible{background:var(--gold);color:var(--on,#14110d)}
+.gf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.gf input{flex:1;min-width:0;padding:11px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}
+.gsd{border:0;background:var(--gold);color:var(--on,#14110d);padding:0 16px;font:600 .9rem Figtree,sans-serif;cursor:pointer}
+@media(max-width:620px){.gl span:last-child{display:none}.gl{padding:13px 15px;font-size:1.25rem;line-height:1}}
